@@ -1,0 +1,9 @@
+{
+    "name": "mstore-ima",
+    "description": "Unified IMA OpenAPI skill (notes + knowledge base). IMA Client ID / API Key are read from the LQHD workbench MCP (lqhd-mcp-server, AppData key ima-settings).",
+    "author": {
+        "name": "M&Store",
+        "email": "mutian_xingcai@outlook.com"
+    },
+    "mcpServers": "./.mcp.json" 
+}

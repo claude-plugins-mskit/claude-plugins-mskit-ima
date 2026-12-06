@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "lqhd-mcp-server": {
+      "type": "http",
+      "url": "http://localhost/mcp",
+      "description": "LQHD workbench service — single source of IMA OpenAPI credentials (AppData key ima-settings, read via get-app-data)."
+    }
+  }
+}
