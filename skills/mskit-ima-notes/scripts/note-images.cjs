@@ -8,7 +8,7 @@ const { execFileSync } = require('node:child_process');
 
 const MAX_FILE_SIZE = 3 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 30 * 1000;
-const API_SCRIPT = path.resolve(__dirname, '../../ima_api.cjs');
+const API_SCRIPT = path.resolve(__dirname, '../ima_api.cjs');
 const IMAGE_RE = /!\[([^\]]*)\]\(([^)]+)\)/g;
 const DATA_URL_RE = /^data:(image\/(?:png|jpeg|webp));base64,([A-Za-z0-9+/]+={0,2})$/i;
 const IMAGE_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
