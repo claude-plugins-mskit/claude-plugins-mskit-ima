@@ -1,9 +1,14 @@
 {
-    "name": "mstore-ima",
-    "description": "Unified IMA OpenAPI skill (notes + knowledge base). IMA Client ID / API Key are read from the LQHD workbench MCP (lqhd-mcp-server, AppData key ima-settings).",
+    "name": "mskit-ima",
+    "description": "Unified IMA OpenAPI skill (notes + knowledge base). IMA Client ID / API Key are read from the LQHD workbench MCP (mskit-mcp-server, AppData key ima-settings).",
+    "version": "1.3.1",
     "author": {
         "name": "M&Store",
-        "email": "mutian_xingcai@outlook.com"
+        "url": "https://github.com/claude-plugins-mstore"
     },
-    "mcpServers": "./.mcp.json" 
+    "license": "MIT",
+    "icon": "./assets/icon.png",
+    "keywords": ["mskit", "trade", "foreign trade", "customer development", "CRM", "outreach", "follow-up"],
+    "skills": "./skills/",
+    "mcpServers": "./.mcp.json"
 }
