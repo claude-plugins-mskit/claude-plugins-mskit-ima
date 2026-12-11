@@ -1,9 +1,9 @@
 {
     "name": "mskit-ima",
-    "description": "IMA OpenAPI skills (notes + knowledge base), shipped as two top-level skills. IMA Client ID / API Key are read from the mskit workbench MCP (mskit-mcp-server, AppData key ima-settings).",
+    "description": "IMA OpenAPI skills (notes + knowledge base), shipped as two top-level skills. IMA Client ID / API Key are read from the mskit workbench MCP (mskit-mcp-ima, AppData key ima-settings).",
     "version": "1.4.2",
     "author": {
-        "name": "M&Store",
+        "name": "Ms&Kit",
         "url": "https://github.com/claude-plugins-mskit"
     },
     "license": "MIT",
