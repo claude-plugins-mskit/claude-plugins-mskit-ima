@@ -11,13 +11,13 @@ metadata:
     emoji: 📚
     requires:
       mcp:
-        - mskit-mcp-ima
+        - mskit-mcp-server
       appData:
         - ima-settings
   security:
     credentials_usage: |
       This skill reads IMA OpenAPI credentials (Client ID and API Key) from the mskit
-      workbench AppData key `ima-settings` via the `mskit-mcp-ima` MCP tool
+      workbench AppData key `ima-settings` via the `mskit-mcp-server` MCP tool
       `get-app-data`. Credentials are NEVER read from local files or environment
       variables, and are never written to disk or logs by this skill.
       Credentials are ONLY sent to the official IMA API endpoint (ima.qq.com) as HTTP headers.
@@ -36,7 +36,7 @@ API base path: `openapi/wiki/v1` — 完整数据结构和接口参数详见 `re
 ## ⛔ 执行前必读
 
 1. **文件上传必过安全门：** 上传文件一律按「原始文件预检 → 重名检查 → 创建媒体 → COS 上传 → 添加知识」顺序执行，任一步失败立即停止，见 [§ 文件上传安全门](#-文件上传安全门仅适用于文件上传--add_knowledge)。
-2. **凭证唯一来源：** IMA 凭证只从工作台 MCP `mskit-mcp-ima` 的 AppData 键 `ima-settings` 读取，禁止从本地文件读取，见 [§ Credential Check](#credential-check)。
+2. **凭证唯一来源：** IMA 凭证只从工作台 MCP `mskit-mcp-server` 的 AppData 键 `ima-settings` 读取，禁止从本地文件读取，见 [§ Credential Check](#credential-check)。
 3. **原始内容完整性：** 文件以原始二进制上传，不转码、不压缩、不重编码；文件类型、大小、MIME、签名与 URL 来源限制以本文件为准。
 4. **文件名不改：** `title` 必须原样等于 `file_name`（含扩展名）；重名时只允许"保留副本"或"取消"，不支持覆盖。
 5. **PowerShell 5.1：** 如果运行在 PowerShell，首次 API 调用前检测版本；PS 5.1 请求 Body 必须使用 UTF-8 字节数组，见 [§ PowerShell 5.1 Environment Detection](#powershell-51-environment-detection)。
@@ -424,11 +424,11 @@ response-content-type=application/octet-stream&response-content-disposition=atta
 
 ## Credential Check
 
-> **凭证唯一来源：** IMA 的 `clientId` / `apiKey` 只从工作台 MCP `mskit-mcp-ima` 的 AppData 键 `ima-settings` 获取。禁止从本地文件（`~/.config/ima/`）读取，禁止写入任何本地文件。MCP 取到的凭证仅通过 options JSON 或临时会话环境变量传给脚本，用完即弃、不落盘。
+> **凭证唯一来源：** IMA 的 `clientId` / `apiKey` 只从工作台 MCP `mskit-mcp-server` 的 AppData 键 `ima-settings` 获取。禁止从本地文件（`~/.config/ima/`）读取，禁止写入任何本地文件。MCP 取到的凭证仅通过 options JSON 或临时会话环境变量传给脚本，用完即弃、不落盘。
 
 **调用任何 IMA API 前，必须先取凭证：**
 
-1. 调用 MCP `mskit-mcp-ima` 的 `get-app-data` 工具：`{ "key": "ima-settings", "raw": true }`。
+1. 调用 MCP `mskit-mcp-server` 的 `get-app-data` 工具：`{ "key": "ima-settings", "raw": true }`。
 2. 返回值为一个对象，包含 `clientId` 与 `apiKey`（若字段名为 `client_id` / `api_key` 也兼容）。
 3. 若 MCP 不可用、`ima-settings` 不存在或字段为空：停止，不发起任何 IMA API 调用，并提示用户在工作台设置页填写 IMA Client ID / API Key（AppData 键 `ima-settings`）。不要用本地文件兜底。
 4. 取到的凭证二选一传入脚本：
@@ -438,7 +438,7 @@ response-content-type=application/octet-stream&response-content-disposition=atta
 缺少凭证时，`node ima_api.cjs ...` 会以程序错误退出（`code: -100`），并在 stderr 输出对应 `msg`。
 
 > **Security note:** Credentials are only sent as HTTP headers to `ima.qq.com` and never to any other domain, file, or log.
-> **Runtime dependencies:** Check `meta.json` → `required_binaries` and the `mskit-mcp-ima` MCP connection.
+> **Runtime dependencies:** Check `meta.json` → `required_binaries` and the `mskit-mcp-server` MCP connection.
 
 ## API 调用模板
 
